@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommunityArt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CommunityArt</h1>
+        <p class="subtitle">The Museum's Collective Memory</p>
+    </header>
+
+    <main id="app-container">
+        <section id="screen-access" class="screen">
+            <h2>Identify the Artwork</h2>
+            <div class="qr-mock" onclick="triggerQrScan()" title="Click to simulate QR Scan">
+                <div class="qr-border"></div>
+                <p>[ Camera Active: Tap here to scan QR Code ]</p>
+            </div>
+            
+            <p class="divider">or enter the code manually</p>
+            
+            <div class="keyboard-container">
+                <input type="text" id="code-input" placeholder="Artwork Code (e.g., 1950)" maxlength="4" readonly>
+                <div class="keyboard">
+                    <button onclick="pressKey('1')">1</button>
+                    <button onclick="pressKey('2')">2</button>
+                    <button onclick="pressKey('3')">3</button>
+                    <button onclick="pressKey('4')">4</button>
+                    <button onclick="pressKey('5')">5</button>
+                    <button onclick="pressKey('6')">6</button>
+                    <button onclick="pressKey('7')">7</button>
+                    <button onclick="pressKey('8')">8</button>
+                    <button onclick="pressKey('9')">9</button>
+                    <button onclick="clearKey()" class="btn-clear">C</button>
+                    <button onclick="pressKey('0')">0</button>
+                    <button onclick="submitCode()" class="btn-enter">OK</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-social-wall" class="screen hidden">
+            <button class="btn-back" onclick="showScreen('screen-access')">← Back</button>
+            <h2>Social Feed: Colosseum</h2>
+            <div class="feed-filters">
+                <span class="active">Favorites</span>
+                <span>Timeline</span>
+                <span>Following</span>
+            </div>
+            <div id="social-comments-feed" class="comments-feed">
+                </div>
+            <button class="btn-fab" onclick="showScreen('screen-social-post')">+</button>
+        </section>
+
+        <section id="screen-text-wall" class="screen hidden">
+            <button class="btn-back" onclick="showScreen('screen-access')">← Back</button>
+            <h2 id="artwork-title">Flavian Amphitheatre (Colosseum)</h2>
+            <div class="extended-text-container">
+                <p class="artwork-author">Imperial Rome — 70-80 AD</p>
+                <p id="artwork-desc" class="artwork-desc">
+                    In 1950, the entire urban layout surrounding this ancient arena was radically different from today. 
+                    This section presents strictly structured historical narratives and traditional curation, completely free from social network noise, optimized for clear reading and heritage preservation.
+                </p>
+            </div>
+            <button class="btn-fab" onclick="showScreen('screen-voice-record')">+</button>
+        </section>
+
+        <section id="screen-social-post" class="screen hidden">
+            <button class="btn-back" onclick="showScreen('screen-social-wall')">← Cancel</button>
+            <h2>Share Your Perspective</h2>
+            <div class="text-section">
+                <p>Write a public comment on the wall:</p>
+                <textarea id="text-contribution" placeholder="Add your reflections, emotions or pictures... #LiveCulture"></textarea>
+            </div>
+            <button class="btn-publish" onclick="publishSocialPost()">Publish</button>
+        </section>
+
+        <section id="screen-voice-record" class="screen hidden">
+            <button class="btn-back" onclick="showScreen('screen-text-wall')">← Cancel</button>
+            <h2>Leave a Legacy</h2>
+            <div class="voice-section">
+                <p>Record your oral memory out loud:</p>
+                <button id="btn-mic" class="btn-mic" onclick="toggleRecording()">🎤</button>
+                <p id="recording-status">Tap to record</p>
+                
+                <div id="audio-player-container" class="hidden">
+                    <p>Review your oral story before saving:</p>
+                    <audio id="audio-playback" controls></audio>
+                    <button class="btn-delete" onclick="deleteAudio()">Delete Recording</button>
+                </div>
+            </div>
+            <button class="btn-publish" onclick="publishVoiceLegacy()">Save Oral Memory</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
